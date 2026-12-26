@@ -1,0 +1,18 @@
+// Writes to residents. Every number comes from the board; if a language model rewrites the text, its numbers must stay the same.
+import { RU, WARM } from '../world.js'; import { chill } from './planner.js';
+const KK = { Abay: 'Абай', Satpayev: 'Сәтбаев', Gagarin: 'Гагарин', Auezov: 'Әуезов', Kunayev: 'Қонаев' };
+export const clock = t => `${String(Math.floor(t / 60) % 24).padStart(2, '0')}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+/** What is true for one address now. start: minutes after midnight when the pipe broke. */
+export function facts(team, node, start = 0) {
+  const n = team.net.nodes[node], share = team.f.share[node], T = team.temp[node], back = team.back ?? null, left = back ? Math.max(0, back + 30 - team.w.t) / 60 : null, end = left === null ? null : chill(team.net, team.temp, team.f.share, team.w.out, left).T[node];
+  return { address: n.name, kind: team.fixed && share > .9 ? 'back' : share < .5 ? 'off' : share < .9 ? 'weak' : 'on', now: Math.round(T), back: back ? clock(start + Math.ceil((back + 30) / 30) * 30) : null, low: end === null ? null : Math.round(end), drain: end !== null && end < 5, move: end !== null && end < 14 };
+}
+export function write(f, lang) {
+  const [s, k] = f.address.split(' '), a = lang === 'en' ? f.address : `${(lang === 'kk' ? KK : RU)[s]} ${k}`, L = {
+    en: { off: `${a}: a heating pipe broke, and your building is without heat.`, weak: `${a}: a heating pipe broke. Your radiators will be cooler than usual.`, on: `${a}: a heating pipe broke in the town. Your building keeps its heat.`, back: `${a}: the pipe is repaired and heat is back. Radiators will warm up over a few hours.`, eta: `We expect heat back at about ${f.back}.`, no: 'The repair time is not known yet. We will write when it is.', low: `By then it may be about ${f.low} °C indoors.`, move: 'If you have small children or older people at home, come to the school at Gagarin 38: it is warm and open.', keep: 'Close windows and cover gaps. Never heat a room with a gas stove.' },
+    ru: { off: `${a}: прорвало трубу отопления, ваш дом без тепла.`, weak: `${a}: прорвало трубу отопления. Батареи будут прохладнее обычного.`, on: `${a}: в городе прорвало трубу отопления. В вашем доме тепло сохраняется.`, back: `${a}: трубу починили, тепло подано. Батареи нагреются за несколько часов.`, eta: `Тепло вернётся примерно в ${f.back}.`, no: 'Срок ремонта пока неизвестен. Напишем, как только узнаем.', low: `К этому времени в квартире может быть около ${f.low} °C.`, move: 'Если дома маленькие дети или пожилые люди, приходите в школу на Гагарина 38: там тепло и открыто.', keep: 'Закройте окна и щели. Не грейте комнату газовой плитой.' },
+    kk: { off: `${a}: жылу құбыры жарылды, үйіңізде жылу жоқ.`, weak: `${a}: жылу құбыры жарылды. Батареялар әдеттегіден салқын болады.`, on: `${a}: қалада жылу құбыры жарылды. Үйіңізде жылу сақталады.`, back: `${a}: құбыр жөнделді, жылу берілді. Батареялар бірнеше сағатта жылиды.`, eta: `Жылу шамамен сағат ${f.back} қайта беріледі.`, no: 'Жөндеу уақыты әзірге белгісіз. Білген бойда жазамыз.', low: `Ол кезде үй іші шамамен ${f.low} °C болуы мүмкін.`, move: 'Үйде кішкентай балалар немесе қарт адамдар болса, Гагарин 38 мектебіне келіңіз: ол жылы әрі ашық.', keep: 'Терезелерді жауып, саңылауларды бітеңіз. Бөлмені газ плитасымен жылытпаңыз.' } }[lang];
+  if (f.kind === 'on' || f.kind === 'back') return L[f.kind]; return [L[f.kind], f.back ? L.eta : L.no, f.low !== null && f.low < 17 ? L.low : '', f.move ? L.move : '', f.kind === 'off' ? L.keep : ''].filter(Boolean).join(' ');
+}
+/** A rewritten text passes only if it holds exactly the same numbers as the checked one. */
+export const same = (a, b) => { const n = t => (t.match(/\d+/g) || []).sort().join(); return n(a) === n(b); };

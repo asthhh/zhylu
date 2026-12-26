@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zhylu: a control room team for the night the heating breaks</title>
+<meta name="description" content="Agents that find a broken heating pipe, choose the valves, check each other and tell residents when heat returns.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23cfd8cc'/><path d='M4 8l12 8L4 24zM28 8L16 16l12 8z' fill='%23b8341f'/></svg>">
+<link rel="stylesheet" href="css/page.css">
+</head>
+<body>
+<header>
+  <h1>Zhylu</h1>
+  <p>It is 2 a.m. and a heating pipe has burst under a town of 22,800 people. Six agents find the break, choose the valves, check each other and write to residents. You are the person on duty: nothing turns until you say yes.</p>
+</header>
+<main>
+<section id="room" aria-label="Control room">
+  <div id="panel">
+    <div id="bar">
+      <button id="go" class="main">Break a random pipe</button><span id="tip">or click any pipe on the map</span>
+      <label>Outside <input id="out" type="range" min="-38" max="-10" value="-29"><output id="outv">−29 °C</output></label>
+      <label class="check"><input id="ask" type="checkbox" checked>Ask me before valves turn</label>
+      <button id="pause" hidden>Pause</button><button id="again" hidden>Start again</button>
+    </div>
+    <svg id="map" viewBox="0 0 1085 690" role="img" aria-label="Map of the heating network"></svg>
+    <dl id="dials"><div><dt>Time</dt><dd id="d-t">02:00</dd></div><div><dt>Water lost per hour</dt><dd id="d-l">0 t</dd></div><div><dt>Left in the tank</dt><dd id="d-w">420 t</dd></div><div><dt>People without heat</dt><dd id="d-p">0</dd></div><div><dt>Coldest home</dt><dd id="d-c">20 °C</dd></div></dl>
+    <p id="key"><i class="k hot"></i>hot water <i class="k off"></i>no flow <i class="k may"></i>may be broken <svg width="26" height="14" viewBox="-13 -7 26 14"><path class="valve open" d="M-9-6L9 6V-6L-9 6z"/></svg>valve open <svg width="26" height="14" viewBox="-13 -7 26 14"><path class="valve shut" d="M-9-6L9 6V-6L-9 6z"/></svg>valve shut <b class="crew-key">1</b>crew</p>
+  </div>
+  <aside id="side">
+    <div id="ask-box" hidden></div>
+    <h2>What the team is doing</h2>
+    <ol id="board" aria-live="polite"><li class="empty">Quiet night. Break a pipe and the agents start talking here.</li></ol>
+  </aside>
+</section>
+<section id="people">
+  <div><h2>What residents write</h2><p class="lead">The listener reads Russian, Kazakh and English. Steam in the street points to the break; cold homes do not.</p><ol id="inbox"><li class="empty">No messages yet.</li></ol></div>
+  <div><h2>What residents get back</h2><p class="lead">Choose a building on the map or here. Every number comes from the board.</p><p><label>Building <select id="addr"></select></label></p><div id="notice" aria-live="polite"></div></div>
+</section>
+<section id="versus"><h2>The same night without the team</h2><p class="lead" id="v-text">Three crews with the same drawing, gauges and messages, but no network model. They look for the break on foot, shut the valves around it and open the links that the drawing allows.</p><svg id="chart" viewBox="0 0 900 250" role="img" aria-label="People below 16 degrees over time, with the team and without"></svg></section>
+<section id="proof"><h2>300 different nights</h2><div id="results"></div></section>
+<section id="model"><h2>Give the team a language model</h2><p class="lead">Everything above works without one. With a key, a model reads the messages, leads the team (it tests plans with tools, then picks one and says why) and rewrites the notices. The checker treats it like anyone else, and if it fails, the built-in rules carry on. The key stays in this tab and goes only to the service you choose.</p>
+  <form id="mform"><label>Service <select id="mkind"><option value="gemini">Google Gemini</option><option value="openai">Any OpenAI-style address</option></select></label><label class="oa" hidden>Address <input id="murl" placeholder="http://localhost:11434/v1"></label><label>Key <input id="mkey" type="password" autocomplete="off"></label><label>Model <input id="mname" placeholder="newest Flash"></label><button>Connect</button><output id="mstate"></output></form></section>
+<section id="how"><h2>What to know before you trust it</h2><ul><li>The town is invented, and so are its pipes and residents. The water follows the usual pipe-flow equations; a real network would need its own drawing and gauges.</li><li>The agents’ drawing is wrong on purpose: real pipes differ by about 30% in roughness and homes by up to 15% in demand, one valve in eight is stuck, and in every third accident one gauge lies.</li><li>One break at a time. Return pipes, pumps in basements and freezing inside buildings are not modelled.</li><li>It advises a person. It should never turn valves in a real town by itself.</li></ul><p><a href="https://github.com/asthhh/zhylu">Code, tests and method</a>. Made by Asadulla Yarulin, Kazakhstan.</p></section>
+</main>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+// What happens without the team: a careful crew leader with the same drawing, gauges, messages and crews, but no network model.
+import { cutAround } from './town.js'; import { timetable } from './agents/planner.js'; import { listen } from './agents/listener.js';
+export class Rule {
+  constructor(world, links = false) { this.w = world; this.net = world.town.net; this.links = links; this.usual = world.history(); this.stuck = new Set(); this.seen = new Map(); this.phase = 'find'; this.heard = 0; this.steam = []; this.board = []; this.stats = { looks: 0, stuck: 0 }; }
+  post(kind, text) { this.board.push({ t: this.w.t, kind, text }); }
+  async step(news = []) { const w = this.w, net = this.net; for (const x of news) { if (x.kind === 'valve' && !x.ok) { this.stuck.add(x.valve); this.stats.stuck++; this.sent = false; } if (x.kind === 'looked') { if (x.found) this.found = x.pipe; else this.seen.set(x.pipe, (this.seen.get(x.pipe) || 0) + 1); } if (x.kind === 'repaired') this.fixed = x.ok; }
+    const r = this.r = w.readings(); while (this.heard < w.messages.length) { const h = listen(w.messages[this.heard++].text, net); if (h.kind === 'steam' && h.node) this.steam.push(h.node); }
+    if (this.fixed) { if (!this.back) { this.back = true; this.turn([...w.shut].filter(v => !w.town.shut.has(v) && !this.stuck.has(v)), 'open'); } else if (!w.jobs.length) this.over = true; return; }
+    if (this.phase === 'find' && this.found === undefined) { // all crews walk: first where steam was seen, then where pressure fell most
+      for (const c of w.crews) if (c.free <= w.t) { const going = new Set(w.jobs.filter(j => j.kind === 'look').map(j => j.pipe)); const score = i => { const p = net.pipes[i]; let s = -(this.seen.get(i) || 0) * 1e3 - (going.has(i) ? 1e4 : 0); if (this.steam.includes(p.b) || this.steam.includes(p.a)) s += 500; let near = 1e9, drop = 0; for (const n in r.heads) { const d = Math.hypot(net.nodes[n].x - (net.nodes[p.a].x + net.nodes[p.b].x) / 2, net.nodes[n].y - (net.nodes[p.a].y + net.nodes[p.b].y) / 2); if (d < near) { near = d; drop = this.usual.heads[n] - r.heads[n]; } } return s + drop * 5 - near / 30; }; const best = net.pipes.map((p, i) => i).filter(i => !net.pipes[i].tie).sort((a, b) => score(b) - score(a))[0]; this.stats.looks++; w.send(c.id, { kind: 'look', pipe: best }); } }
+    if (this.found !== undefined && this.phase === 'find') { this.phase = 'cut'; w.jobs = w.jobs.filter(j => j.kind !== 'look'); for (const c of w.crews) c.free = Math.min(c.free, w.t); }
+    if (this.phase === 'cut') { if (r.plant && r.topUp < 5) { this.phase = 'dig'; this.post('dry'); } else if (!w.jobs.length || !this.sent) { this.sent = true; const c = cutAround(net, this.found, w.shut, this.stuck); if (c.close?.size) this.turn([...c.close].filter(v => !w.jobs.some(j => j.valve === v)), 'shut'); } }
+    if (this.phase === 'dig' && !this.digging) { this.digging = true; const c = w.crews.reduce((a, b) => a.free <= b.free ? a : b); w.send(c.id, { kind: 'repair', pipe: this.found }); }
+    if (this.phase === 'dig' && this.links && !w.jobs.some(j => j.kind === 'valve')) { // links by the drawing: only outside the shut part, and shut again if the break gets water
+      if (this.open && r.topUp > 5) { this.turn(this.open.filter(v => !w.shut.has(v)), 'shut'); this.open = null; this.links = false; return; }
+      if (!this.open) { const c = cutAround(net, this.found, w.shut, this.stuck); if (c.close?.size) return this.turn([...c.close], 'shut'); this.open = c.close ? [...w.town.shut].filter(v => { const p = net.pipes[v.split(':')[0]]; return !this.stuck.has(v) && !c.nodes.has(p.a) && !c.nodes.has(p.b); }).slice(0, 4) : []; this.turn(this.open, 'open'); } }
+  }
+  turn(valves, to) { for (const j of timetable(this.net, this.w.crews, valves, this.w.t)) this.w.send(j.crew || 1, { kind: 'valve', valve: j.valve, to }); }
+}

@@ -1,0 +1,96 @@
+{
+ "accidents": 300,
+ "town": {
+  "people": 22800,
+  "pipes": 51,
+  "gauges": 16
+ },
+ "ways": {
+  "team": {
+   "coldPersonHours": 13445,
+   "below8PersonHours": 15,
+   "minutesToStopTheLeak": {
+    "median": 20,
+    "mean": 23,
+    "worst": 285
+   },
+   "waterLostTonnes": 44,
+   "plantStopped": 0,
+   "repaired": 300
+  },
+  "team without links": {
+   "coldPersonHours": 18227,
+   "below8PersonHours": 72,
+   "minutesToStopTheLeak": {
+    "median": 20,
+    "mean": 23,
+    "worst": 285
+   },
+   "waterLostTonnes": 44,
+   "plantStopped": 0,
+   "repaired": 300
+  },
+  "team that never looks at messages": {
+   "coldPersonHours": 13767,
+   "below8PersonHours": 173,
+   "minutesToStopTheLeak": {
+    "median": 20,
+    "mean": 24,
+    "worst": 430
+   },
+   "waterLostTonnes": 44,
+   "plantStopped": 0,
+   "repaired": 300
+  },
+  "crews with links, no team": {
+   "coldPersonHours": 14292,
+   "below8PersonHours": 45,
+   "minutesToStopTheLeak": {
+    "median": 60,
+    "mean": 86,
+    "worst": 565
+   },
+   "waterLostTonnes": 193,
+   "plantStopped": 15,
+   "repaired": 300
+  },
+  "crews, no links, no team": {
+   "coldPersonHours": 18746,
+   "below8PersonHours": 136,
+   "minutesToStopTheLeak": {
+    "median": 60,
+    "mean": 86,
+    "worst": 565
+   },
+   "waterLostTonnes": 193,
+   "plantStopped": 15,
+   "repaired": 300
+  }
+ },
+ "teamAgainstCrewsWithLinks": {
+  "lessCold": 0.05932075908879697,
+  "interval95": [
+   0.0007047084129646608,
+   0.10967790180359838
+  ],
+  "teamBetter": 159,
+  "same": 50,
+  "teamWorse": 91
+ },
+ "firstGuess": {
+  "right": 0.7833333333333333,
+  "inFirstThree": 0.9666666666666667,
+  "saidSure": 0.8212672970244265
+ },
+ "checker": {
+  "harmfulPlans": 232,
+  "stopped": 232,
+  "goodPlans": 476,
+  "letThrough": 426
+ },
+ "listener": {
+  "messages": 60,
+  "kindRight": 40,
+  "addressRight": 59
+ }
+}

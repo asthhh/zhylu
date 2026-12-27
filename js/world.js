@@ -15,7 +15,7 @@ export class World {
     const can = net.pipes.map((p, i) => i).filter(i => !net.pipes[i].tie), w = can.map(i => net.pipes[i].len * (net.pipes[i].main ? 1.4 : 1)), pick = () => { let x = R() * w.reduce((a, b) => a + b, 0), k = 0; while ((x -= w[k]) > 0) k++; return can[k]; };
     const pipe = o.pipe ?? pick(), stuck = new Set(); net.pipes.forEach((p, i) => { for (const e of ['a', 'b']) if (p['v' + e] && !p.motor && R() < (o.stuck ?? .12)) stuck.add(i + ':' + e); });
     const broken = R() < (o.liar ?? .35) ? R.pick(town.sensors) : -1; this.secret = { pipe, size: o.size ?? 14 + R() * 40, stuck, broken, wrong: R.gauss() * 7, repaired: false };
-    this.temp = net.nodes.map((n, i) => i ? WARM - .5 + R() : 0); this.crews = [0, 1, 2].map(i => ({ id: i + 1, at: [0, 12, 30][i], free: 0 })); this.messages = []; this.coldHours = 0; this.deepCold = 0; this.jobs = []; this.dirty = true; this.water = 0; this.asked = new Set(); this.curve = []; this.solve();
+    this.temp = net.nodes.map((n, i) => i ? WARM - .5 + R() : 0); this.crews = [0, 1, 2].map(i => ({ id: i + 1, at: [0, 12, 30][i], free: 0 })); this.messages = []; this.coldHours = 0; this.deepCold = 0; this.jobs = []; this.stops = []; this.dirty = true; this.water = 0; this.asked = new Set(); this.curve = []; this.solve();
   }
   leaks() { return this.secret.repaired ? [] : [{ pipe: this.secret.pipe, size: this.secret.size }]; }
   solve() { this.f = flows(this.net, this.shut, this.leaks(), this.plant ? PUMP : 0); this.dirty = false; }
@@ -33,7 +33,7 @@ export class World {
       const next = Math.min(end, this.t + STEP, ...this.jobs.map(j => Math.max(j.done, this.t))), dt = (next - this.t) / 60;
       this.tank = Math.min(TANK, this.tank + (MAKEUP - (this.plant ? this.f.leak : 0)) * dt); this.water += this.plant ? this.f.leak * dt : 0;
       this.net.nodes.forEach((n, i) => { if (!i) return; const eq = this.out + this.f.share[i] * (WARM - this.out); this.temp[i] += (eq - this.temp[i]) * dt / n.tau; if (this.temp[i] < COLD) this.coldHours += n.people * dt; if (this.temp[i] < COLD && n.kind === 'hospital') this.hospital = (this.hospital || 0) + dt; if (this.temp[i] < 8) this.deepCold += n.people * dt; });
-      this.t = next; if (this.plant && this.tank <= 0) { this.plant = false; this.stopped = this.t; this.dirty = true; news.push({ kind: 'plant', on: false }); } if (!this.plant && this.tank >= 120 && this.t - this.stopped > 90) { this.plant = true; this.dirty = true; news.push({ kind: 'plant', on: true }); }
+      this.t = next; if (this.plant && this.tank <= 0) { this.plant = false; this.stopped = this.t; this.stops.push(this.t); this.dirty = true; news.push({ kind: 'plant', on: false }); } if (!this.plant && this.tank >= 120 && this.t - this.stopped > 90) { this.plant = true; this.dirty = true; news.push({ kind: 'plant', on: true }); }
       for (const j of this.jobs.filter(j => j.done <= this.t + 1e-9)) { this.jobs.splice(this.jobs.indexOf(j), 1); news.push(this.finish(j)); }
       if (this.dirty) this.solve(); this.talk(dt); this.curve.push([this.t, this.coldHours]);
     } return news;

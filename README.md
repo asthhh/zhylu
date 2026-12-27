@@ -2,7 +2,7 @@
 
 **A team of six agents for the night a town's heating pipe breaks.** *Жылу* is Kazakh for warmth.
 
-**Try it in one minute:** open https://asthhh.github.io/zhylu/?night=2254 and say yes when the team asks. This is the night of the test where the team helped most. Crews alone need 5½ hours to stop the leak, lose 790 t of water, and the power plant shuts down at 5:55. The team stops it in 5 minutes with 11 t lost. Then press **Start again**, click any pipe yourself, jam a valve, make a gauge lie or write a false order. No account and no key.
+**Try it in one minute:** open https://asthhh.github.io/zhylu/?night=2254 and say yes when the team asks. This is the night of the test where the team helped most. Crews alone need 5½ hours to stop the leak, lose 790 t of water, and the power plant shuts down twice, at 3:49 and at 5:55. The team stops it in 5 minutes with 11 t lost. Then press **Start again**, click any pipe yourself, jam a valve, make a gauge lie or write a false order. No account and no key.
 
 ![The team asks before a valve turns](docs/1-ask.jpg)
 

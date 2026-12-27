@@ -7,86 +7,197 @@
  },
  "ways": {
   "team": {
-   "coldPersonHours": 13445,
-   "below8PersonHours": 15,
+   "coldPersonHours": 73307,
+   "below8PersonHours": 9,
    "minutesToStopTheLeak": {
     "median": 20,
     "mean": 23,
-    "worst": 285
+    "worst": 100
    },
-   "waterLostTonnes": 44,
+   "waterLostTonnes": 45,
    "plantStopped": 0,
    "repaired": 300
   },
   "team without links": {
-   "coldPersonHours": 18227,
-   "below8PersonHours": 72,
+   "coldPersonHours": 126022,
+   "below8PersonHours": 56,
    "minutesToStopTheLeak": {
     "median": 20,
     "mean": 23,
-    "worst": 285
+    "worst": 100
    },
-   "waterLostTonnes": 44,
+   "waterLostTonnes": 45,
    "plantStopped": 0,
    "repaired": 300
   },
   "team that never looks at messages": {
-   "coldPersonHours": 13767,
-   "below8PersonHours": 173,
+   "coldPersonHours": 74744,
+   "below8PersonHours": 65,
    "minutesToStopTheLeak": {
     "median": 20,
     "mean": 24,
-    "worst": 430
+    "worst": 200
    },
-   "waterLostTonnes": 44,
+   "waterLostTonnes": 47,
    "plantStopped": 0,
    "repaired": 300
   },
   "crews with links, no team": {
-   "coldPersonHours": 14292,
-   "below8PersonHours": 45,
+   "coldPersonHours": 89574,
+   "below8PersonHours": 101,
    "minutesToStopTheLeak": {
     "median": 60,
-    "mean": 86,
-    "worst": 565
+    "mean": 85,
+    "worst": 585
    },
-   "waterLostTonnes": 193,
+   "waterLostTonnes": 198,
    "plantStopped": 15,
    "repaired": 300
   },
   "crews, no links, no team": {
-   "coldPersonHours": 18746,
-   "below8PersonHours": 136,
+   "coldPersonHours": 127309,
+   "below8PersonHours": 468,
    "minutesToStopTheLeak": {
     "median": 60,
-    "mean": 86,
-    "worst": 565
+    "mean": 85,
+    "worst": 585
    },
-   "waterLostTonnes": 193,
+   "waterLostTonnes": 198,
    "plantStopped": 15,
    "repaired": 300
   }
  },
  "teamAgainstCrewsWithLinks": {
-  "lessCold": 0.05932075908879697,
+  "lessCold": 0.1816041853998226,
   "interval95": [
-   0.0007047084129646608,
-   0.10967790180359838
+   0.14603456306291906,
+   0.2177590306732179
   ],
-  "teamBetter": 159,
-  "same": 50,
-  "teamWorse": 91
+  "teamBetter": 237,
+  "same": 41,
+  "teamWorse": 22
+ },
+ "helpedMost": [
+  {
+   "night": 2254,
+   "team": {
+    "cold": 162423,
+    "dryAt": 5,
+    "water": 11,
+    "stop": null
+   },
+   "crews": {
+    "cold": 375390,
+    "dryAt": 330,
+    "water": 790,
+    "stop": 235
+   }
+  },
+  {
+   "night": 2243,
+   "team": {
+    "cold": 253058,
+    "dryAt": 5,
+    "water": 11,
+    "stop": null
+   },
+   "crews": {
+    "cold": 457712,
+    "dryAt": 325,
+    "water": 767,
+    "stop": 230
+   }
+  },
+  {
+   "night": 2252,
+   "team": {
+    "cold": 211848,
+    "dryAt": 5,
+    "water": 13,
+    "stop": null
+   },
+   "crews": {
+    "cold": 350062,
+    "dryAt": 185,
+    "water": 564,
+    "stop": 90
+   }
+  }
+ ],
+ "helpedLeast": [
+  {
+   "night": 2172,
+   "team": {
+    "cold": 223968,
+    "dryAt": 5,
+    "water": 4,
+    "stop": null
+   },
+   "crews": {
+    "cold": 116002,
+    "dryAt": 85,
+    "water": 180,
+    "stop": null
+   }
+  },
+  {
+   "night": 2019,
+   "team": {
+    "cold": 245438,
+    "dryAt": 5,
+    "water": 4,
+    "stop": null
+   },
+   "crews": {
+    "cold": 139675,
+    "dryAt": 75,
+    "water": 154,
+    "stop": null
+   }
+  },
+  {
+   "night": 2178,
+   "team": {
+    "cold": 282602,
+    "dryAt": 20,
+    "water": 52,
+    "stop": null
+   },
+   "crews": {
+    "cold": 212013,
+    "dryAt": 145,
+    "water": 401,
+    "stop": null
+   }
+  }
+ ],
+ "biggerTown": {
+  "people": 46640,
+  "buildings": 80,
+  "pipes": 102,
+  "accidents": 60,
+  "slowestDecisionMs": 1542,
+  "team": {
+   "coldPersonHours": 224251,
+   "minutesToStopTheLeak": 45,
+   "plantStopped": 0
+  },
+  "crews with links, no team": {
+   "coldPersonHours": 273514,
+   "minutesToStopTheLeak": 75,
+   "plantStopped": 3
+  }
  },
  "firstGuess": {
-  "right": 0.7833333333333333,
-  "inFirstThree": 0.9666666666666667,
-  "saidSure": 0.8212672970244265
+  "right": 0.8133333333333334,
+  "inFirstThree": 0.97,
+  "saidSure": 0.8135433835615163
  },
  "checker": {
-  "harmfulPlans": 232,
-  "stopped": 232,
-  "goodPlans": 476,
-  "letThrough": 426
+  "harmfulPlans": 214,
+  "stopped": 214,
+  "goodPlans": 535,
+  "letThrough": 490
  },
  "listener": {
   "messages": 60,

@@ -21,18 +21,20 @@
       <label class="check"><input id="ask" type="checkbox" checked>Ask me before valves turn</label>
       <button id="pause" hidden>Pause</button><button id="again" hidden>Start again</button>
     </div>
+    <div id="nights"><b>Or replay a night from the test:</b><button id="n-most">where the team helped most</button><button id="n-least">where it helped least</button></div>
     <svg id="map" viewBox="0 0 1085 690" role="img" aria-label="Map of the heating network"></svg>
     <dl id="dials"><div><dt>Time</dt><dd id="d-t">02:00</dd></div><div><dt>Water lost per hour</dt><dd id="d-l">0 t</dd></div><div><dt>Left in the tank</dt><dd id="d-w">420 t</dd></div><div><dt>People without heat</dt><dd id="d-p">0</dd></div><div><dt>Coldest home</dt><dd id="d-c">20 °C</dd></div></dl>
     <p id="key"><i class="k hot"></i>hot water <i class="k off"></i>no flow <i class="k may"></i>may be broken <svg width="26" height="14" viewBox="-13 -7 26 14"><path class="valve open" d="M-9-6L9 6V-6L-9 6z"/></svg>valve open <svg width="26" height="14" viewBox="-13 -7 26 14"><path class="valve shut" d="M-9-6L9 6V-6L-9 6z"/></svg>valve shut <b class="crew-key">1</b>crew</p>
+    <div id="harder" hidden><b>Make it harder:</b><span>click any valve to jam it</span><button id="h-gauge">Let a gauge lie</button><button id="h-order">Send a false order</button></div>
   </div>
   <aside id="side">
-    <div id="ask-box" hidden></div>
+    <div id="ask-box" hidden></div><div id="sum" hidden></div>
     <h2>What the team is doing</h2>
     <ol id="board" aria-live="polite"><li class="empty">Quiet night. Break a pipe and the agents start talking here.</li></ol>
   </aside>
 </section>
 <section id="people">
-  <div><h2>What residents write</h2><p class="lead">The listener reads Russian, Kazakh and English. Steam in the street points to the break; cold homes do not.</p><ol id="inbox"><li class="empty">No messages yet.</li></ol></div>
+  <div><h2>What residents write</h2><p class="lead">The listener reads Russian, Kazakh and English. Steam in the street points to the break; cold homes do not. A message can only become a kind and an address, so nobody can give the team orders this way.</p><form id="say"><input id="say-t" aria-label="Your message" placeholder="Write as a resident: Сатпаева 14, пар из-под земли" maxlength="200"><button>Send</button></form><ol id="inbox"><li class="empty">No messages yet.</li></ol></div>
   <div><h2>What residents get back</h2><p class="lead">Choose a building on the map or here. Every number comes from the board.</p><p><label>Building <select id="addr"></select></label></p><div id="notice" aria-live="polite"></div></div>
 </section>
 <section id="versus"><h2>The same night without the team</h2><p class="lead" id="v-text">Three crews with the same drawing, gauges and messages, but no network model. They look for the break on foot, shut the valves around it and open the links that the drawing allows.</p><svg id="chart" viewBox="0 0 900 250" role="img" aria-label="People below 16 degrees over time, with the team and without"></svg></section>

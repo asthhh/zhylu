@@ -27,3 +27,8 @@ main>section:not(#room){padding:34px clamp(16px,3vw,44px) 0;max-width:1240px}#pe
 @media(max-width:1000px){#ask-box{position:fixed;left:0;right:0;bottom:0;margin:0;max-height:55vh;overflow:auto;z-index:5;border-top:3px solid var(--ink)}}
 @media(max-width:560px){#dials{grid-template-columns:1fr 1fr}#map{width:170%;max-width:none}#panel{overflow-x:auto}#bar,#dials,#key{position:sticky;left:0;max-width:calc(100vw - 24px)}}
 @media(prefers-reduced-motion:reduce){.crew{transition:none}}
+.vhit{fill:transparent;cursor:pointer}.jam .valve{stroke:var(--hot);stroke-dasharray:3 2;stroke-width:3.5}
+#harder{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:12px 0 0}#harder b{font-size:19px}#harder button,#nights button{padding:3px 11px}
+#nights{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:2px 0 6px}
+#sum{background:var(--light);color:var(--ink);padding:14px;margin:0 0 14px}#sum h3{margin:0 0 8px;font-size:23px;line-height:1.15}#sum table{border-collapse:collapse;width:100%}#sum td,#sum th{padding:4px 0;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}#sum td:first-child,#sum th:first-child{text-align:left}#sum td:nth-child(2){font-weight:700;font-size:23px}#sum p{margin:10px 0 0}#sum button{margin-right:8px}
+#say{display:flex;gap:8px;margin:0 0 10px}#say input{flex:1;min-width:0}
